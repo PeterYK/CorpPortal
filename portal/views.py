@@ -1,15 +1,18 @@
 # from django.shortcuts import render
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.views import LoginView
 from django.db.models import Q
 from django.views.generic import DetailView, ListView
 
 from .models import Employee, InfoArticle, Tag, Team, WallPost
 
 
-class WallListView(ListView):
+class WallListView(LoginRequiredMixin, ListView):
     model = WallPost
     template_name = "wall.html"
     context_object_name = "posts"
     paginate_by = 10
+    login_url = "/login/"
 
     def get_queryset(self):
         qs = super().get_queryset().select_related("tag")
@@ -24,11 +27,12 @@ class WallListView(ListView):
         context["current_tag"] = self.request.GET.get("tag")
         return context
 
-class ColleaguesListView(ListView):
+class ColleaguesListView(LoginRequiredMixin, ListView):
     model = Employee
     template_name = "colleagues.html"
     context_object_name = "employees"
     paginate_by = 20
+    login_url = "/login/"
 
     def get_queryset(self):
         qs = Employee.objects.select_related("team", "manager").order_by("name")
@@ -44,38 +48,49 @@ class ColleaguesListView(ListView):
             )
         return qs
 
-class TeamsListView(ListView):
+class TeamsListView(LoginRequiredMixin, ListView):
     model = Team
     template_name = "teams.html"
     context_object_name = "teams"
+    login_url = "/login/"
 
     def get_queryset(self):
         return Team.objects.all().order_by("name")
 
-class UsefulInfoListView(ListView):
+class UsefulInfoListView(LoginRequiredMixin, ListView):
     model = InfoArticle
     template_name = "useful_info.html"
     context_object_name = "articles"
+    login_url = "/login/"
 
     def get_queryset(self):
         return InfoArticle.objects.all().order_by("title")
 
-class WallPostDetailView(DetailView):
+class WallPostDetailView(LoginRequiredMixin, DetailView):
     model = WallPost
     template_name = "wall_post_detail.html"
     context_object_name = "post"
+    login_url = "/login/"
 
-class EmployeeDetailView(DetailView):
+class EmployeeDetailView(LoginRequiredMixin, DetailView):
     model = Employee
     template_name = "employee_detail.html"
     context_object_name = "employee"
+    login_url = "/login/"
 
-class TeamDetailView(DetailView):
+class TeamDetailView(LoginRequiredMixin, DetailView):
     model = Team
     template_name = "team_detail.html"
     context_object_name = "team"
+    login_url = "/login/"
 
-class UsefulInfoDetailView(DetailView):
+class UsefulInfoDetailView(LoginRequiredMixin, DetailView):
     model = InfoArticle
     template_name = "useful_info_detail.html"
     context_object_name = "article"
+    login_url = "/login/"
+
+class CustomLoginView(LoginView):
+    template_name = "login.html"
+    redirect_authenticated_user = True
+    next_page = "/"

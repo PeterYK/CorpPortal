@@ -1,11 +1,14 @@
+from django.contrib.auth.views import LogoutView
 from django.urls import path
 from django.views.generic import TemplateView
 
 from .api_views import (
+    CustomAuthToken,
     EmployeeDetailAPI,
     EmployeeListAPI,
     InfoArticleDetailAPI,
     InfoArticleListAPI,
+    LogoutAPI,
     TagListAPI,
     TeamDetailAPI,
     TeamListAPI,
@@ -14,6 +17,7 @@ from .api_views import (
 )
 from .views import (
     ColleaguesListView,
+    CustomLoginView,
     EmployeeDetailView,
     TeamDetailView,
     TeamsListView,
@@ -42,6 +46,9 @@ urlpatterns = [
     path('time-allocation/', TemplateView.as_view(template_name='time_allocation.html'), name='time_allocation'),
     path('profile/', TemplateView.as_view(template_name='profile.html'), name='profile'),
 
+    path("login/", CustomLoginView.as_view(), name="login"),
+    path("logout/", LogoutView.as_view(next_page="login"), name="logout"),
+
     # API
     path("api/wall/posts/", WallPostListAPI.as_view(), name="api_wall_posts"),
     path("api/wall/posts/<int:pk>/", WallPostDetailAPI.as_view(), name="api_wall_post_detail"),
@@ -52,4 +59,7 @@ urlpatterns = [
     path("api/teams/<int:pk>/", TeamDetailAPI.as_view(), name="api_team_detail"),
     path("api/useful-info/", InfoArticleListAPI.as_view(), name="api_useful_info"),
     path("api/useful-info/<int:pk>/", InfoArticleDetailAPI.as_view(), name="api_useful_info_detail"),
+    path("api/login/", CustomAuthToken.as_view(), name="api_login"),
+    path("api/logout/", LogoutAPI.as_view(), name="api_logout"),
+
 ]
