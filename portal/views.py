@@ -74,3 +74,8 @@ class TeamDetailView(DetailView):
     model = Team
     template_name = "team_detail.html"
     context_object_name = "team"
+
+class UsefulInfoDetailView(DetailView):
+    model = InfoArticle
+    template_name = "useful_info_detail.html"
+    context_object_name = "article"

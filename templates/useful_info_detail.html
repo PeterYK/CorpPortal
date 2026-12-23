@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="mb-4">
+        <button onclick="history.back()" class="btn btn-outline-secondary me-2">
+            ← Назад
+        </button>
+        <a href="{% url 'useful_info' %}" class="btn btn-outline-primary">
+            К полезной информации
+        </a>
+    </div>
+
+    <article class="card">
+        <div class="card-body">
+            <h1 class="card-title mb-4">{{ article.title }}</h1>
+            <div class="card-text" style="white-space: pre-wrap;">{{ article.content }}</div>
+        </div>
+    </article>
+
+    {% if article.contacts.all %}
+        <div class="mt-5">
+            <h4>По возникшим вопросам обращайтесь к:</h4>
+            <div class="list-group">
+                {% for contact in article.contacts.all %}
+                    <a href="{% url 'employee_detail' contact.pk %}" class="list-group-item list-group-item-action">
+                        <strong>{{ contact.name }}</strong><br>
+                        <small class="text-muted">{{ contact.position }}</small>
+                        {% if contact.team %}
+                            <br><small class="text-muted">{{ contact.team.name }}</small>
+                        {% endif %}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
