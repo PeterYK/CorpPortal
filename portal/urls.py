@@ -1,0 +1,51 @@
+from django.urls import path
+from django.views.generic import TemplateView
+
+from .api_views import (
+    EmployeeDetailAPI,
+    EmployeeListAPI,
+    InfoArticleListAPI,
+    TagListAPI,
+    TeamDetailAPI,
+    TeamListAPI,
+    WallPostDetailAPI,
+    WallPostListAPI,
+)
+from .views import (
+    ColleaguesListView,
+    EmployeeDetailView,
+    TeamDetailView,
+    TeamsListView,
+    UsefulInfoListView,
+    WallListView,
+    WallPostDetailView,
+)
+
+urlpatterns = [
+    # Главная страница (пока это стена)
+    path('', WallListView.as_view(), name='home'),
+
+    # Основные страницы
+    path("wall/", WallListView.as_view(), name="wall"),
+    path("wall/<int:pk>/", WallPostDetailView.as_view(), name="wall_post_detail"),
+
+    path("colleagues/", ColleaguesListView.as_view(), name="colleagues"),
+    path("colleagues/<int:pk>/", EmployeeDetailView.as_view(), name="employee_detail"),
+
+    path("teams/", TeamsListView.as_view(), name="teams"),
+    path("teams/<int:pk>/", TeamDetailView.as_view(), name="team_detail"),
+
+    path("useful-info/", UsefulInfoListView.as_view(), name="useful_info"),
+    path('time-allocation/', TemplateView.as_view(template_name='time_allocation.html'), name='time_allocation'),
+    path('profile/', TemplateView.as_view(template_name='profile.html'), name='profile'),
+
+    # API
+    path("api/wall/posts/", WallPostListAPI.as_view(), name="api_wall_posts"),
+    path("api/wall/posts/<int:pk>/", WallPostDetailAPI.as_view(), name="api_wall_post_detail"),
+    path("api/wall/tags/", TagListAPI.as_view(), name="api_wall_tags"),
+    path("api/colleagues/", EmployeeListAPI.as_view(), name="api_colleagues"),
+    path("api/colleagues/<int:pk>/", EmployeeDetailAPI.as_view(), name="api_employee_detail"),
+    path("api/teams/", TeamListAPI.as_view(), name="api_teams"),
+    path("api/teams/<int:pk>/", TeamDetailAPI.as_view(), name="api_team_detail"),
+    path("api/useful-info/", InfoArticleListAPI.as_view(), name="api_useful_info"),
+]
