@@ -41,9 +41,11 @@ class EmployeeSerializer(serializers.ModelSerializer):
         ]
 
 class InfoArticleSerializer(serializers.ModelSerializer):
+    contacts = EmployeeSerializer(many=True, read_only=True)
+
     class Meta:
         model = InfoArticle
-        fields = ["id", "title", "content"]
+        fields = ["id", "title", "content", "contacts"]
 
 class TeamDetailSerializer(serializers.ModelSerializer):
     leaders = EmployeeSerializer(many=True, read_only=True)

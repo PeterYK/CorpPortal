@@ -42,6 +42,10 @@ class TeamListAPI(generics.ListAPIView):
     queryset = Team.objects.all().order_by("name")
     serializer_class = TeamSerializer
 
+class InfoArticleDetailAPI(generics.RetrieveAPIView):
+    queryset = InfoArticle.objects.all()
+    serializer_class = InfoArticleSerializer
+
 class InfoArticleListAPI(generics.ListAPIView):
     queryset = InfoArticle.objects.all().order_by("title")
     serializer_class = InfoArticleSerializer
