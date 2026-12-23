@@ -1,5 +1,9 @@
 from rest_framework import generics
+from rest_framework.authtoken.models import Token
+from rest_framework.authtoken.views import ObtainAuthToken
 from rest_framework.pagination import PageNumberPagination
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from .models import Employee, InfoArticle, Tag, Team, WallPost
 from .serializers import (
@@ -61,3 +65,29 @@ class EmployeeDetailAPI(generics.RetrieveAPIView):
 class TeamDetailAPI(generics.RetrieveAPIView):
     queryset = Team.objects.prefetch_related("leaders", "members")
     serializer_class = TeamDetailSerializer
+
+class CustomAuthToken(ObtainAuthToken):
+    def post(self, request, *args, **kwargs):
+        serializer = self.serializer_class(data=request.data, context={'request': request})
+        serializer.is_valid(raise_exception=True)
+        user = serializer.validated_data['user']
+        token, _created = Token.objects.get_or_create(user=user)
+
+        # Данные профиля
+        profile = getattr(user, 'profile', None)
+        employee_data = None
+        if profile and profile.employee:
+            employee_data = EmployeeSerializer(profile.employee).data
+
+        return Response({
+            'token': token.key,
+            'user_id': user.pk,
+            'username': user.username,
+            'employee': employee_data,
+        })
+
+
+class LogoutAPI(APIView):
+    def post(self, request):
+        request.user.auth_token.delete()
+        return Response({"detail": "Logged out"})
