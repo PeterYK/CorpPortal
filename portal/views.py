@@ -2,7 +2,7 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView
 from django.db.models import Q
-from django.views.generic import DetailView, ListView
+from django.views.generic import DetailView, ListView, TemplateView
 
 from .models import Employee, InfoArticle, Tag, Team, WallPost
 
@@ -94,3 +94,14 @@ class CustomLoginView(LoginView):
     template_name = "login.html"
     redirect_authenticated_user = True
     next_page = "/"
+    
+class ProfileView(LoginRequiredMixin, TemplateView):
+    template_name = "profile.html"
+    login_url = "/login/"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        user = self.request.user
+        profile = getattr(user, 'profile', None)
+        context['employee'] = profile.employee if profile else None
+        return context

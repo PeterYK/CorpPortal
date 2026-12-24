@@ -19,6 +19,7 @@ from .views import (
     ColleaguesListView,
     CustomLoginView,
     EmployeeDetailView,
+    ProfileView,
     TeamDetailView,
     TeamsListView,
     UsefulInfoDetailView,
@@ -44,7 +45,7 @@ urlpatterns = [
     path("useful-info/", UsefulInfoListView.as_view(), name="useful_info"),
     path("useful-info/<int:pk>/", UsefulInfoDetailView.as_view(), name="useful_info_detail"),
     path('time-allocation/', TemplateView.as_view(template_name='time_allocation.html'), name='time_allocation'),
-    path('profile/', TemplateView.as_view(template_name='profile.html'), name='profile'),
+    path("profile/", ProfileView.as_view(), name="profile"),
 
     path("login/", CustomLoginView.as_view(), name="login"),
     path("logout/", LogoutView.as_view(next_page="login"), name="logout"),

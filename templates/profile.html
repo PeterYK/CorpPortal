@@ -1,8 +1,54 @@
 {% extends "base.html" %}
- 
+
 {% block title %}Кабинет{% endblock %}
- 
+
 {% block content %}
-    <h1>Личный кабинет</h1>
-    <p>Здесь будет информация о пользователе.</p>
+<div class="container py-4">
+    <h1 class="mb-4">Личный кабинет</h1>
+
+    {% if employee %}
+        <div class="card">
+            <div class="card-body">
+                <h3>{{ employee.name }}</h3>
+                <p class="text-muted">{{ employee.position }}</p>
+
+                <dl class="row mt-4">
+                    {% if employee.team %}
+                        <dt class="col-sm-3">Команда</dt>
+                        <dd class="col-sm-9">
+                            <a href="{% url 'team_detail' employee.team.pk %}">{{ employee.team.name }}</a>
+                        </dd>
+                    {% endif %}
+
+                    {% if employee.manager %}
+                        <dt class="col-sm-3">Руководитель</dt>
+                        <dd class="col-sm-9">
+                            <a href="{% url 'employee_detail' employee.manager.pk %}">{{ employee.manager.name }}</a>
+                        </dd>
+                    {% endif %}
+
+                    {% if employee.city %}
+                        <dt class="col-sm-3">Город</dt>
+                        <dd class="col-sm-9">{{ employee.city }}</dd>
+                    {% endif %}
+
+                    {% if employee.email %}
+                        <dt class="col-sm-3">Почта</dt>
+                        <dd class="col-sm-9">{{ employee.email }}</dd>
+                    {% endif %}
+
+                    {% if employee.telegram %}
+                        <dt class="col-sm-3">Telegram</dt>
+                        <dd class="col-sm-9">{{ employee.telegram }}</dd>
+                    {% endif %}
+                </dl>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-warning">
+            К вашей учётной записи не привязан сотрудник.
+        </div>
+    {% endif %}
+</div>
 {% endblock %}
+
