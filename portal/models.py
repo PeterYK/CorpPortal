@@ -153,34 +153,34 @@ class Project(models.Model):
     def __str__(self):
         return self.name
 
-class TimeAllocation(models.Model):
-    """Запись о трудозатратах за конкретный день и проект."""
-    employee = models.ForeignKey(
-        Employee,
-        on_delete=models.CASCADE,
-        related_name='allocations',
-        verbose_name="Сотрудник"
-    )
-    project = models.ForeignKey(
-        Project,
-        on_delete=models.CASCADE,
-        related_name='allocations',
-        verbose_name="Проект"
-    )
-    date = models.DateField(verbose_name="Дата")
-    hours = models.PositiveIntegerField(
-        default=0,
-        verbose_name="Процент времени (0–100)"
-    )
+# class TimeAllocation(models.Model):
+#     """Запись о трудозатратах за конкретный день и проект."""
+#     employee = models.ForeignKey(
+#         Employee,
+#         on_delete=models.CASCADE,
+#         related_name='allocations',
+#         verbose_name="Сотрудник"
+#     )
+#     project = models.ForeignKey(
+#         Project,
+#         on_delete=models.CASCADE,
+#         related_name='allocations',
+#         verbose_name="Проект"
+#     )
+#     date = models.DateField(verbose_name="Дата")
+#     hours = models.PositiveIntegerField(
+#         default=0,
+#         verbose_name="Процент времени (0–100)"
+#     )
 
-    class Meta:
-        verbose_name = "Трудозатрата"
-        verbose_name_plural = "Трудозатраты"
-        unique_together = ['employee', 'project', 'date']
-        ordering = ['-date']
+    # class Meta:
+    #     verbose_name = "Трудозатрата"
+    #     verbose_name_plural = "Трудозатраты"
+    #     unique_together = ['employee', 'project', 'date']
+    #     ordering = ['-date']
 
-    def __str__(self):
-        return f"{self.employee.name} — {self.project.name} ({self.date})"
+    # def __str__(self):
+    #     return f"{self.employee.name} — {self.project.name} ({self.date})"
 
 class Tag(models.Model):
     """Тег поста."""

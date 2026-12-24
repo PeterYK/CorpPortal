@@ -9,10 +9,11 @@ from .models import (
     Project,
     Tag,
     Team,
-    TimeAllocation,
+    # TimeAllocation,
     UserProfile,
     WallPost,
 )
+from time_allocation.models import TimeAllocation
 
 
 class UserProfileInline(admin.StackedInline):

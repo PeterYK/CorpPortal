@@ -22,6 +22,7 @@ from django.urls import include, path
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('portal.urls')),
+    path("time-allocation/", include("time_allocation.urls")),
 ]
 
 if settings.DEBUG:

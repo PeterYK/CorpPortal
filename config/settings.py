@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "portal",
     "rest_framework",
+    "time_allocation",
 ]
 
 MIDDLEWARE = [

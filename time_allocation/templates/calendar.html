@@ -1,0 +1,51 @@
+<style>
+    .calendar-table td {
+        width: 14.28%;
+        height: 60px;
+        vertical-align: middle;
+        text-align: center;
+    }
+    .calendar-table {
+        table-layout: fixed;
+        max-width: 700px;
+    }
+</style>
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <h1>Трудозатраты</h1>
+
+    <div class="d-flex justify-content-between align-items-center mb-3" style="max-width: 700px">
+        <a href="..." class="btn btn-outline-secondary">←</a>
+        <h3 class="mb-0">{{ month_name }} {{ year }}</h3>
+        <a href="..." class="btn btn-outline-secondary">→</a>
+    </div>
+
+    <table class="table table-bordered text-center calendar-table" style="max-width: 700px">
+        <thead>
+            <tr>
+                <th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Вс</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for week in calendar %}
+                <tr>
+                    {% for day in week %}
+                        <td class="{% if forloop.counter == 6 or forloop.counter == 7 %}bg-light{% endif %}">
+                            {% if day != 0 %}
+                                <span class="{% if forloop.counter == 6 or forloop.counter == 7 %}text-muted{% endif %}">
+                                    {{ day }}
+                                </span>
+                            {% endif %}
+                        </td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    
+</div>
+{% endblock %}
