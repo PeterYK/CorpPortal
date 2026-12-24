@@ -10,7 +10,12 @@
                 <a href="{% url 'team_detail' team.pk %}" class="text-decoration-none">
                     <div class="card h-100 shadow-sm">
                         <div class="card-body text-center">
-                            {% if team.mascot_icon %}
+                            {% if team.mascot_image %}
+                                <img src="{{ team.mascot_image.url }}" 
+                                    alt="{{ team.name }}" 
+                                    class="rounded-circle mb-3" 
+                                    style="width: 80px; height: 80px; object-fit: cover;">
+                            {% elif team.mascot_icon %}
                                 <div class="mb-3" style="font-size: 3rem;">
                                     {{ team.mascot_icon }}
                                 </div>

@@ -80,6 +80,13 @@ class Team(models.Model):
         blank=True,
         verbose_name="Иконка маскота (SF Symbol)"
     )
+    mascot_image = models.ImageField(
+        upload_to="teams/mascots/",
+        blank=True,
+        null=True,
+        verbose_name="Изображение маскота"
+    )
+
     leaders = models.ManyToManyField(
         Employee,
         related_name='led_teams',
