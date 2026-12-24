@@ -35,11 +35,25 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/time-allocation/">Трудозатраты</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/profile/">Кабинет</a>
-                    </li>
                 </ul>
             </div>
+            <ul class="navbar-nav ms-auto">
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'profile' %}">Кабинет</a>
+                    </li>
+                    <li class="nav-item">
+                        <form method="post" action="{% url 'logout' %}" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-link nav-link">Выйти</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">Войти</a>
+                    </li>
+                {% endif %}
+            </ul>
         </div>
     </nav>
  
