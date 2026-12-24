@@ -33,10 +33,14 @@ class EmployeeAdmin(admin.ModelAdmin):
     list_filter = ['team', 'city']
     search_fields = ['name', 'email', 'position']
 
+# @admin.register(Team)
+# class TeamAdmin(admin.ModelAdmin):
+#     list_display = ['name', 'description']
+#     filter_horizontal = ['leaders']
 @admin.register(Team)
 class TeamAdmin(admin.ModelAdmin):
-    list_display = ['name', 'description']
-    filter_horizontal = ['leaders']
+    list_display = ["name", "mascot_icon"]
+    fields = ["name", "description", "mascot_icon", "mascot_image", "leaders"]
 
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):

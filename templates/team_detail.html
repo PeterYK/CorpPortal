@@ -15,10 +15,20 @@
     
     <div class="card mb-4">
         <div class="card-body">
-            <h1 class="card-title">{{ team.name }}</h1>
-            {% if team.description %}
-                <p class="card-text">{{ team.description }}</p>
-            {% endif %}
+            <div class="d-flex align-items-center mb-3">
+                {% if team.mascot_image %}
+                    <img src="{{ team.mascot_image.url }}" 
+                        alt="{{ team.name }}" 
+                        class="rounded-circle me-3" 
+                        style="width: 80px; height: 80px; object-fit: cover;">
+                {% endif %}
+                <div>
+                    <h1 class="card-title mb-0">{{ team.name }}</h1>
+                    {% if team.description %}
+                        <p class="card-text text-muted mb-0">{{ team.description }}</p>
+                    {% endif %}
+                </div>
+            </div>
         </div>
     </div>
 
