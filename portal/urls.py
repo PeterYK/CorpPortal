@@ -1,6 +1,5 @@
 from django.contrib.auth.views import LogoutView
 from django.urls import path
-from django.views.generic import TemplateView
 
 from .api_views import (
     CustomAuthToken,
@@ -44,7 +43,6 @@ urlpatterns = [
 
     path("useful-info/", UsefulInfoListView.as_view(), name="useful_info"),
     path("useful-info/<int:pk>/", UsefulInfoDetailView.as_view(), name="useful_info_detail"),
-    path('time-allocation/', TemplateView.as_view(template_name='time_allocation.html'), name='time_allocation'),
     path("profile/", ProfileView.as_view(), name="profile"),
 
     path("login/", CustomLoginView.as_view(), name="login"),
