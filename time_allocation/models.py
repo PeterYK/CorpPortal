@@ -1,4 +1,6 @@
+# ruff: noqa: RUF012
 from django.db import models
+
 from portal.models import Employee, Project
 
 
