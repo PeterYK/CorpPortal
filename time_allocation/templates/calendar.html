@@ -60,7 +60,7 @@
             {% csrf_token %}
             <input type="hidden" name="date" value="{{ selected_date|date:'Y-m-d' }}">
 
-            <h4>Проекты на {{ selected_date }}</h4>
+            <h4>Проекты на {{ selected_date|date:"j E" }}</h4>
                 {% for item in projects_with_hours %}
                     <div class="mb-2 d-flex align-items-center">
                         <button class="btn btn-sm btn-link favorite-btn" data-project-id="{{ item.project.id }}">
