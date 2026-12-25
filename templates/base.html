@@ -33,7 +33,12 @@
                         <a class="nav-link" href="/useful-info/">Полезная информация</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/time-allocation/">Трудозатраты</a>
+                        <a class="nav-link" href="{% url 'time_allocation' %}">
+                            Трудозатраты
+                            {% if unfilled_count %}
+                                <span class="badge bg-warning text-dark">{{ unfilled_count }}</span>
+                            {% endif %}
+                        </a>
                     </li>
                 </ul>
             </div>

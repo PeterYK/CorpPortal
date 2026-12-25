@@ -33,11 +33,21 @@
             {% for week in calendar %}
                 <tr>
                     {% for day in week %}
-                        <td class="{% if forloop.counter == 6 or forloop.counter == 7 %}bg-light{% endif %}">
+                        <td class="
+                            {% if forloop.counter == 6 or forloop.counter == 7 %}bg-light{% endif %}
+                            {% if day in unfilled_days %}bg-warning{% endif %}
+                            {% if day == selected_date.day and month == selected_date.month and year == selected_date.year %}
+                                border border-success border-2
+                            {% elif day == today.day and month == today.month and year == today.year %}
+                                border border-primary border-2
+                            {% endif %}
+                            p-0
+                        ">
                             {% if day != 0 %}
-                                <span class="{% if forloop.counter == 6 or forloop.counter == 7 %}text-muted{% endif %}">
+                                <a href="?year={{ year }}&month={{ month }}&date={{ year }}-{{ month|stringformat:'02d' }}-{{ day|stringformat:'02d' }}"
+                                class="text-decoration-none d-block w-100 h-100 py-3 {% if forloop.counter == 6 or forloop.counter == 7 %}text-muted{% else %}text-dark{% endif %}">
                                     {{ day }}
-                                </span>
+                                </a>
                             {% endif %}
                         </td>
                     {% endfor %}
@@ -46,6 +56,56 @@
         </tbody>
     </table>
 
-    
+        <form method="post" action="{% url 'save_allocations' %}">
+            {% csrf_token %}
+            <input type="hidden" name="date" value="{{ selected_date|date:'Y-m-d' }}">
+
+            <h4>Проекты на {{ selected_date }}</h4>
+                {% for item in projects_with_hours %}
+                    <div class="mb-2 d-flex align-items-center">
+                        <button class="btn btn-sm btn-link favorite-btn" data-project-id="{{ item.project.id }}">
+                            ★
+                        </button>                    
+                        <label class="me-2" style="width: 250px;">{{ item.project.name }}</label>
+                        <input type="number" 
+                            name="project_{{ item.project.id }}" 
+                            min="0" 
+                            max="100" 
+                            value="{{ item.hours }}" 
+                            class="form-control" 
+                            style="width: 100px;">
+                    </div>
+                {% endfor %}
+
+            <button type="submit" class="btn btn-primary mt-3">Сохранить</button>
+        </form>    
+
+    <div class="modal fade" id="addProjectModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5>Выберите проект</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form method="post" action="{% url 'add_favorite_project' %}">
+                    {% csrf_token %}
+                    <div class="modal-body">
+                        {% for project in all_projects %}
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="projects" value="{{ project.id }}" id="proj{{ project.id }}">
+                                <label class="form-check-label" for="proj{{ project.id }}">
+                                    {{ project.name }}
+                                </label>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">Добавить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+   
 </div>
 {% endblock %}
