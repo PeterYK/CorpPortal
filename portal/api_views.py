@@ -1,3 +1,5 @@
+from datetime import date, timedelta
+
 from rest_framework import generics
 from rest_framework.authtoken.models import Token
 from rest_framework.authtoken.views import ObtainAuthToken
@@ -6,6 +8,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from time_allocation.models import TimeAllocation
 from .models import Employee, InfoArticle, Project, Tag, Team, WallPost
 from .serializers import (
     EmployeeSerializer,
@@ -109,7 +112,21 @@ class UserProfileAPI(APIView):
         if not employee:
             return Response({"error": "Employee not linked"}, status=400)
 
-        # Пример данных. Подставь реальные поля, если они есть
+        today = date.today()
+        start_date = date(today.year, 1, 1)
+        missed_dates = []
+
+        current = start_date
+        while current <= today:
+            if current.weekday() < 5:  # только рабочие дни
+                total = sum(
+                    TimeAllocation.objects.filter(employee=employee, date=current)
+                    .values_list("hours", flat=True)
+                )
+                if total < 100:
+                    missed_dates.append(current.isoformat())
+            current += timedelta(days=1)
+
         data = {
             "user_id": user.id,
             "username": user.username,
@@ -132,7 +149,7 @@ class UserProfileAPI(APIView):
                 "manager_name": employee.manager.name if employee.manager else None,
             },
             "favorite_project_ids": list(profile.favorite_projects.values_list("id", flat=True)) if profile else [],
-            "missed_dates": [],  # можно заполнить позже
+            "missed_dates": missed_dates,  # можно заполнить позже
         }
         return Response(data)
 
