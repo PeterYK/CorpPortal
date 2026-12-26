@@ -20,6 +20,7 @@ from .serializers import (
 
 class WallPostListAPI(generics.ListAPIView):
     serializer_class = WallPostSerializer
+    pagination_class = None
 
     def get_queryset(self):
         qs = WallPost.objects.select_related("tag").order_by("-created_at")
@@ -39,7 +40,7 @@ class EmployeePagination(PageNumberPagination):
 
 class EmployeeListAPI(generics.ListAPIView):
     serializer_class = EmployeeSerializer
-    pagination_class = EmployeePagination
+    pagination_class = None
 
     def get_queryset(self):
         return Employee.objects.select_related("team", "manager").order_by("name")
@@ -47,6 +48,7 @@ class EmployeeListAPI(generics.ListAPIView):
 class TeamListAPI(generics.ListAPIView):
     queryset = Team.objects.all().order_by("name")
     serializer_class = TeamSerializer
+    pagination_class = None
 
 class InfoArticleDetailAPI(generics.RetrieveAPIView):
     queryset = InfoArticle.objects.all()
@@ -55,6 +57,7 @@ class InfoArticleDetailAPI(generics.RetrieveAPIView):
 class InfoArticleListAPI(generics.ListAPIView):
     queryset = InfoArticle.objects.all().order_by("title")
     serializer_class = InfoArticleSerializer
+    pagination_class = None
 
 class WallPostDetailAPI(generics.RetrieveAPIView):
     queryset = WallPost.objects.select_related("tag")
@@ -135,3 +138,4 @@ class UserProfileAPI(APIView):
 class ProjectListAPI(generics.ListAPIView):
     queryset = Project.objects.all().order_by("name")
     serializer_class = ProjectSerializer
+    pagination_class = None
