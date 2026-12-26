@@ -8,6 +8,8 @@ from .api_views import (
     InfoArticleDetailAPI,
     InfoArticleListAPI,
     LogoutAPI,
+    ProjectListAPI,
+    UserProfileAPI,
     TagListAPI,
     TeamDetailAPI,
     TeamListAPI,
@@ -60,5 +62,6 @@ urlpatterns = [
     path("api/useful-info/<int:pk>/", InfoArticleDetailAPI.as_view(), name="api_useful_info_detail"),
     path("api/login/", CustomAuthToken.as_view(), name="api_login"),
     path("api/logout/", LogoutAPI.as_view(), name="api_logout"),
-
+    path("api/profile/", UserProfileAPI.as_view(), name="user_profile"),
+    path("api/projects/", ProjectListAPI.as_view(), name="project_list"),
 ]

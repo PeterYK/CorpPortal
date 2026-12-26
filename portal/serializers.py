@@ -2,7 +2,7 @@
 
 from rest_framework import serializers
 
-from .models import Employee, InfoArticle, Tag, Team, WallPost
+from .models import Employee, InfoArticle, Project, Tag, Team, WallPost
 
 
 class TagSerializer(serializers.ModelSerializer):
@@ -24,9 +24,13 @@ class TeamShortSerializer(serializers.ModelSerializer):
   
              
 class TeamSerializer(serializers.ModelSerializer):
+    members = serializers.SerializerMethodField()
     class Meta:
         model = Team
-        fields = ["id", "name", "description", "mascot_icon"]
+        fields = ["id", "name", "description", "mascot_icon", "leaders", "members"]
+
+    def get_members(self, obj):
+        return list(obj.members.values_list("id", flat=True))
 
 class EmployeeSerializer(serializers.ModelSerializer):
     team = TeamSerializer(read_only=True, allow_null=True)
@@ -54,3 +58,8 @@ class TeamDetailSerializer(serializers.ModelSerializer):
     class Meta:
         model = Team
         fields = ["id", "name", "description", "mascot_icon", "leaders", "members"]
+
+class ProjectSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Project
+        fields = ["id", "name"]

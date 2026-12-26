@@ -2,13 +2,15 @@ from rest_framework import generics
 from rest_framework.authtoken.models import Token
 from rest_framework.authtoken.views import ObtainAuthToken
 from rest_framework.pagination import PageNumberPagination
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import Employee, InfoArticle, Tag, Team, WallPost
+from .models import Employee, InfoArticle, Project, Tag, Team, WallPost
 from .serializers import (
     EmployeeSerializer,
     InfoArticleSerializer,
+    ProjectSerializer,
     TagSerializer,
     TeamDetailSerializer,
     TeamSerializer,
@@ -91,3 +93,45 @@ class LogoutAPI(APIView):
     def post(self, request):
         request.user.auth_token.delete()
         return Response({"detail": "Logged out"})
+
+class UserProfileAPI(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        print("Authorization header:", request.headers.get("Authorization"))
+        user = request.user
+        profile = getattr(user, "profile", None)
+        employee = profile.employee if profile else None
+
+        if not employee:
+            return Response({"error": "Employee not linked"}, status=400)
+
+        # Пример данных. Подставь реальные поля, если они есть
+        data = {
+            "user_id": user.id,
+            "username": user.username,
+            "employee": {
+                "id": employee.id,
+                "name": employee.name,
+                "position": employee.position,
+                "city": employee.city,
+                "birthday": employee.birthday.isoformat() if employee.birthday else None,
+                "email": employee.email,
+                "telegram": employee.telegram,
+                "team": {
+                    "id": employee.team.id,
+                    "name": employee.team.name,
+                    "description": employee.team.description,
+                    "mascot_icon": employee.team.mascot_icon,
+                } if employee.team else None,
+                "manager_id": employee.manager.id if employee.manager else None,
+                "manager_name": employee.manager.name if employee.manager else None,
+            },
+            "favorite_project_ids": list(profile.favorite_projects.values_list("id", flat=True)) if profile else [],
+            "missed_dates": [],  # можно заполнить позже
+        }
+        return Response(data)
+
+class ProjectListAPI(generics.ListAPIView):
+    queryset = Project.objects.all().order_by("name")
+    serializer_class = ProjectSerializer
