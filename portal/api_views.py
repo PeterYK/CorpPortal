@@ -127,6 +127,7 @@ class UserProfileAPI(APIView):
                     "description": employee.team.description,
                     "mascot_icon": employee.team.mascot_icon,
                 } if employee.team else None,
+                "team_id": employee.team.id if employee.team else None,
                 "manager_id": employee.manager.id if employee.manager else None,
                 "manager_name": employee.manager.name if employee.manager else None,
             },

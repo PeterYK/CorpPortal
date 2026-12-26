@@ -36,12 +36,12 @@ class EmployeeSerializer(serializers.ModelSerializer):
     team = TeamSerializer(read_only=True, allow_null=True)
     manager_id = serializers.IntegerField(source="manager.id", read_only=True, allow_null=True)
     manager_name = serializers.CharField(source="manager.name", read_only=True, allow_null=True)
-
+    team_id = serializers.IntegerField(source="team.id", read_only=True, allow_null=True)
     class Meta:
         model = Employee
         fields = [
             "id", "name", "position", "city", "birthday",
-            "email", "telegram", "team", "manager_id", "manager_name"
+            "email", "telegram", "team", "team_id", "manager_id", "manager_name"
         ]
 
 class InfoArticleSerializer(serializers.ModelSerializer):
