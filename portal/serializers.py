@@ -25,12 +25,22 @@ class TeamShortSerializer(serializers.ModelSerializer):
              
 class TeamSerializer(serializers.ModelSerializer):
     members = serializers.SerializerMethodField()
+    mascot_image_url = serializers.SerializerMethodField()
+
     class Meta:
         model = Team
-        fields = ["id", "name", "description", "mascot_icon", "leaders", "members"]
+        fields = ["id", "name", "description", "mascot_icon", "leaders", "members", "mascot_image_url"]
 
     def get_members(self, obj):
         return list(obj.members.values_list("id", flat=True))
+
+    def get_mascot_image_url(self, obj):
+        if obj.mascot_image:
+            request = self.context.get("request")
+            if request:
+                return request.build_absolute_uri(obj.mascot_image.url)
+            return obj.mascot_image.url
+        return None
 
 class EmployeeSerializer(serializers.ModelSerializer):
     team = TeamSerializer(read_only=True, allow_null=True)
