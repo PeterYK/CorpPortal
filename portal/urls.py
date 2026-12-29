@@ -9,10 +9,10 @@ from .api_views import (
     InfoArticleListAPI,
     LogoutAPI,
     ProjectListAPI,
-    UserProfileAPI,
     TagListAPI,
     TeamDetailAPI,
     TeamListAPI,
+    UserProfileAPI,
     WallPostDetailAPI,
     WallPostListAPI,
 )

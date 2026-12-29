@@ -142,3 +142,5 @@ REST_FRAMEWORK = {
         "rest_framework.permissions.IsAuthenticated",
     ],
 }
+
+SESSION_COOKIE_AGE = 604800

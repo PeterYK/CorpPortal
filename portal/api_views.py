@@ -1,3 +1,4 @@
+# ruff: noqa: RUF012
 from datetime import date, timedelta
 
 from rest_framework import generics
@@ -9,6 +10,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from time_allocation.models import TimeAllocation
+
 from .models import Employee, InfoArticle, Project, Tag, Team, WallPost
 from .serializers import (
     EmployeeSerializer,
@@ -149,7 +151,7 @@ class UserProfileAPI(APIView):
                 "manager_name": employee.manager.name if employee.manager else None,
             },
             "favorite_project_ids": list(profile.favorite_projects.values_list("id", flat=True)) if profile else [],
-            "missed_dates": missed_dates,  # можно заполнить позже
+            "missed_dates": missed_dates,
         }
         return Response(data)
 
